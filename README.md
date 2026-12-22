@@ -92,4 +92,39 @@ ADDCOLUMNS (
 | High Rating % | What share of orders are rated 4 or 5? | `DIVIDE([Orders with High Rating], [Total Orders], 0)` |
 | Revenue MoM % | Is revenue up or down vs last month? | `DIVIDE([Revenue MoM Change], [Revenue Previous Month], 0)` |
 
-The full list of measures is in [`measures.dax`](measures.dax).
+The full list of measures is in [`measures.dax`](Amazon/measures.dax).
+---
+
+## Dashboard Pages
+
+The report has 5 main pages plus a tooltip page. Slicers (filters) let the user change the view by date, category, region, brand and age group.
+
+### 1. Sales Overview
+- KPI cards: total orders, revenue, products sold, average order value and average rating
+- Revenue by category, monthly revenue trend, revenue by US region and payment method split
+- A short summary text with values that update with the filters
+
+### 2. Product Analysis
+![Product Analysis](Amazon/images/02-product-analysis.png)
+- Top 10 brands by revenue
+- Top 10 sub-categories by quantity sold and revenue
+- Category preferences by customer age group
+- Bottom 10 sub-categories by low ratings (1-2 stars)
+
+### 3. Review and Delivery Insights
+![Review and Delivery Insights](Amazon/images/03-review-delivery.png)
+- Orders by device type and device preferences by age group
+- Average rating by age group
+- Delivery speed (fast, medium, slow) and its link with ratings
+- Revenue by region on a map
+
+### 4. Discount Impact
+![Discount Impact](Amazon/images/04-discount-impact.png)
+- Orders, average order value, revenue and average rating at each discount level (0% to 25%)
+
+### 5. Summary Analysis
+![Summary Analysis](Amazon/images/Summary.png)
+- Summary tables and the key findings and recommendations (see below)
+
+### Tooltip page
+A hidden page that shows extra details when the user hovers over a chart.
