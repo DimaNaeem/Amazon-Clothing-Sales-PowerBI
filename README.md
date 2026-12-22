@@ -153,7 +153,7 @@ A hidden page that shows extra details when the user hovers over a chart.
 
 ## How to Open the Project
 
-1. Download `Dima_FinalPortfolioProject.pbix` from this repo (open the file, then click the download icon).
+1. Download `Amazon-Sales-Dashboard.pbix` from this repo (open the file, then click the download icon).
 2. Open it in [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (free, Windows only).
 3. If Power BI asks to refresh data, you can click **Close**, because the data is already inside the file.
 
