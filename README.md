@@ -21,3 +21,32 @@ A clothing retailer selling online wants to understand how its sales are doing a
 - How do customer age groups and devices affect orders and reviews?
 
 This was my final portfolio project for the atomcamp Data Analytics bootcamp. The dataset was provided by the bootcamp and contains Amazon-style clothing orders for Men, Women, Kids and Baby products. I did all the cleaning, modelling, DAX and dashboard design myself.
+
+---
+
+## Dataset
+
+| Item | Detail |
+|---|---|
+| Source | Amazon-style clothing sales dataset provided by the atomcamp bootcamp |
+| Size | 20,960 orders, 18 columns |
+| Period | July 2024 to June 2025 |
+| Categories | Men, Women, Kids, Baby |
+| Regions | Midwest, West, Northeast, South (US) |
+| Main columns | order date, brand, category, price, quantity, discount %, final price, payment method, review rating, delivery days, region, customer age group, device type |
+
+---
+
+## Data Cleaning (Power Query)
+
+| Step | What I did | Why |
+|---|---|---|
+| 1. Data types | Set text, number, whole number and date types for all 18 columns | So sums, averages and date calculations work correctly |
+| 2. Duplicates | Removed about 20 duplicate rows using `order_id` | Each order should be counted once |
+| 3. Missing values | Found 20 missing values in `delivery_days` and filled them with the average delivery time | These rows are about 0.1% of the data, so this does not change the results |
+
+After cleaning, the dataset has **20,960 orders**.
+
+### Data checks
+- I checked 3 rows by hand: `price × quantity × (1 − discount ÷ 100)` matched `final_price` each time.
+- Delivery days are spread almost evenly from 1 to 9 days (about 2,300 orders per day), and payment methods are almost equal. This suggests the dataset may be synthetic (made for training), so the findings should be treated as practice insights, not real business results.
