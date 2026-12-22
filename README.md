@@ -50,3 +50,46 @@ After cleaning, the dataset has **20,960 orders**.
 ### Data checks
 - I checked 3 rows by hand: `price × quantity × (1 − discount ÷ 100)` matched `final_price` each time.
 - Delivery days are spread almost evenly from 1 to 9 days (about 2,300 orders per day), and payment methods are almost equal. This suggests the dataset may be synthetic (made for training), so the findings should be treated as practice insights, not real business results.
+
+
+---
+
+## Data Model
+
+I built a **star schema**: one fact table (`Amazon_sales`) linked to one date table (`Calendar`) with a one-to-many relationship on the date.
+
+![Data model](Amazon/images/06-data-model.png)
+
+**Why a Calendar table?** Power BI needs a full list of dates to calculate things like "previous month". I created it with DAX, based on the first and last order date:
+
+```dax
+Calendar =
+VAR MinDate = MIN('Amazon_sales'[order_date])
+VAR MaxDate = MAX('Amazon_sales'[order_date])
+RETURN
+ADDCOLUMNS (
+    CALENDAR (MinDate, MaxDate),
+    "Year", YEAR([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "WeekNo", WEEKNUM([Date]),
+    "Weekday", FORMAT([Date], "dddd"),
+    "Quarter", "Q" & FORMAT([Date], "Q")
+)
+```
+
+---
+
+## Key DAX Measures
+
+| Measure | What it answers | DAX |
+|---|---|---|
+| Total Revenue | How much did we sell? | `SUM('Amazon_sales'[final_price])` |
+| Total Orders | How many orders? | `COUNTROWS('Amazon_sales')` |
+| Avg Order Value | How much does a customer spend per order? | `DIVIDE([Total Revenue], [Total Orders])` |
+| Average Rating | How happy are customers? | `AVERAGE('Amazon_sales'[review_rating])` |
+| Avg Delivery Days | How long do deliveries take? | `AVERAGE('Amazon_sales'[delivery_days])` |
+| Revenue per Customer | How much does each customer bring in? | `DIVIDE([Total Revenue], [TotalCustomers])` |
+| High Rating % | What share of orders are rated 4 or 5? | `DIVIDE([Orders with High Rating], [Total Orders], 0)` |
+| Revenue MoM % | Is revenue up or down vs last month? | `DIVIDE([Revenue MoM Change], [Revenue Previous Month], 0)` |
+
+The full list of measures is in [`measures.dax`](measures.dax).
