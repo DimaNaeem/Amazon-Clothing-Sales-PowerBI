@@ -1,0 +1,81 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+
+// Select "Run" to try this sample DAX query.
+
+
+
+define
+
+measure Amazon_sales[Total Orders] = COUNTROWS('Amazon_sales')
+
+
+measure Amazon_sales[Total Revenue] = SUM('Amazon_sales'[final_price])
+
+measure Amazon_sales[Total Products Sold] = SUM('Amazon_sales'[quantity])
+
+measure Amazon_sales [Avg Order Value] = DIVIDE([Total Revenue], [Total Orders])
+
+measure Amazon_sales [Average Rating] = AVERAGE('Amazon_sales'[review_rating])
+
+measure Amazon_sales [TotalCustomers] = DISTINCTCOUNT('Amazon_sales'[customer_id])
+
+measure Amazon_sales [Total Brands] = DISTINCTCOUNT('Amazon_sales'[brand])
+
+
+measure Amazon_sales [Avg DiscountPercent] = AVERAGE('Amazon_sales'[discount_percent])
+
+measure Amazon_sales[Revenue per Customer] = DIVIDE([Total Revenue], [TotalCustomers])
+
+measure Amazon_sales[Quantity per Order] = AVERAGE('Amazon_sales'[quantity])
+
+
+measure Amazon_sales[Revenue Previous Month] = 
+CALCULATE(
+    [Total Revenue],
+    PREVIOUSMONTH('Calendar'[Date])
+)
+
+measure Amazon_sales [Revenue MoM Change] = 
+[Total Revenue] - [Revenue Previous Month]
+
+measure Amazon_sales [Revenue MoM %] = 
+DIVIDE([Revenue MoM Change], [Revenue Previous Month], 0)
+
+measure Amazon_sales [Revenue YTD] = 
+TOTALYTD(
+    [Total Revenue],
+    'Calendar'[Date]
+)
+
+
+measure Amazon_sales [Avg Delivery Days] = AVERAGE('Amazon_sales'[delivery_days])
+
+measure Amazon_sales[Orders with High Rating]= 
+CALCULATE(
+    [Total Orders],
+    'Amazon_sales'[review_rating] >= 4
+)
+
+measure Amazon_sales [High Rating %] = 
+DIVIDE([Orders with High Rating], [Total Orders], 0)
+
+measure Amazon_sales [Orders with Low Rating] = 
+CALCULATE(
+    [Total Orders],
+    'Amazon_sales'[review_rating] <= 2
+)
+
+measure Amazon_sales [Revenue by Region] = 
+SUMMARIZE(
+    'Amazon_sales',
+    'Amazon_sales'[region],
+    "Revenue", [Total Revenue],
+    "Orders", [Total Orders]
+)
+
+
+
+EVALUATE
+    TOPN(100, 'Amazon_sales')
+
