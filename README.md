@@ -123,7 +123,7 @@ The report has 5 main pages plus a tooltip page. Slicers (filters) let the user 
 - Orders, average order value, revenue and average rating at each discount level (0% to 25%)
 
 ### 5. Summary Analysis
-![Summary Analysis](Amazon/images/Summary.png)
+![Summary Analysis](Amazon/images/05-summary-analysis.png)
 - Summary tables and the key findings and recommendations (see below)
 
 ### Tooltip page
